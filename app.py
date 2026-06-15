@@ -45,17 +45,18 @@ padding-top:2rem;
 </style>
 """, unsafe_allow_html=True)
 
+# --- REPLACED TITLE BLOCK WITH NAVY BLUE & BLACK OUTLINE ---
 st.markdown(
-"""
-<div class='big-title'>
-🚗 ParkEz
-</div>
+    """
+    <h1 style='text-align: center; font-family: "Arial Black", sans-serif; font-weight: 900; margin-bottom: 0px; font-size: 65px;'>
+        🚗 <span style='color: #1E3A8A; text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;'>ParkEz</span>
+    </h1>
 
-<div class='tagline'>
-Skip the Wait, Enjoy the Ride
-</div>
-""",
-unsafe_allow_html=True
+    <div class='tagline'>
+        Skip the Wait, Enjoy the Ride
+    </div>
+    """,
+    unsafe_allow_html=True
 )
 
 tab1, tab2 = st.tabs(
