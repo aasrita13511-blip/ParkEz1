@@ -21,25 +21,30 @@ st.markdown("""
 <style>
 
 .title{
-
 text-align:center;
 font-size:42px;
 font-weight:bold;
 color:#0B3D91;
-
 }
 
 
 .driver-card{
-
 background:white;
 padding:25px;
 border-radius:20px;
 box-shadow:0px 5px 15px #ddd;
 margin-bottom:20px;
-
 }
 
+/* --- ADDED THIS HERE TO KEEP THE SIDEBAR IN CAPITALS --- */
+section[data-testid="stSidebar"] *, 
+[data-testid="stSidebarNavItems"] *,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] a {
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+    font-weight: 600 !important;
+}
 
 </style>
 
@@ -93,19 +98,12 @@ else:
 
 
         ticket = booking[1]
-
         customer = booking[2]
-
         phone = booking[3]
-
         car = booking[4]
-
         number = booking[5]
-
         driver = booking[7]
-
         status = booking[8]
-
         updated = booking[9]
 
 

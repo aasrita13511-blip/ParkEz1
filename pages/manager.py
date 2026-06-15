@@ -24,30 +24,29 @@ st.markdown("""
 
 
 .title{
-
 text-align:center;
-
 font-size:42px;
-
 font-weight:bold;
-
 color:#0B3D91;
-
 }
 
 
 .card{
-
 background:white;
-
 padding:20px;
-
 border-radius:18px;
-
 box-shadow:0px 5px 15px #ddd;
-
 }
 
+/* --- ADDED THIS HERE TO KEEP THE SIDEBAR IN CAPITALS --- */
+section[data-testid="stSidebar"] *, 
+[data-testid="stSidebarNavItems"] *,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] a {
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+    font-weight: 600 !important;
+}
 
 </style>
 
