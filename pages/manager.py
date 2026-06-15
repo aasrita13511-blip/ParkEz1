@@ -1,0 +1,265 @@
+import streamlit as st
+
+from database import (
+    total_cars,
+    retrieved_cars,
+    active_drivers,
+    get_all_bookings
+)
+
+
+
+st.set_page_config(
+    page_title="Manager Dashboard",
+    page_icon="📊",
+    layout="wide"
+)
+
+
+
+# ------------ STYLE ------------
+
+st.markdown("""
+<style>
+
+
+.title{
+
+text-align:center;
+
+font-size:42px;
+
+font-weight:bold;
+
+color:#0B3D91;
+
+}
+
+
+.card{
+
+background:white;
+
+padding:20px;
+
+border-radius:18px;
+
+box-shadow:0px 5px 15px #ddd;
+
+}
+
+
+</style>
+
+""",
+unsafe_allow_html=True
+)
+
+
+
+
+st.markdown(
+"""
+<div class="title">
+
+📊 VENUE MANAGER DASHBOARD
+
+</div>
+""",
+
+unsafe_allow_html=True
+)
+
+
+
+st.write(
+"Monitor valet operations in real time."
+)
+
+
+
+st.divider()
+
+
+
+# ------------ ANALYTICS ------------
+
+
+
+col1,col2,col3,col4 = st.columns(4)
+
+
+
+with col1:
+
+    st.metric(
+        "🚗 TOTAL CARS",
+        total_cars()
+    )
+
+
+
+with col2:
+
+    st.metric(
+        "✅ CARS RETRIEVED",
+        retrieved_cars()
+    )
+
+
+
+with col3:
+
+    st.metric(
+        "👨‍✈️ ACTIVE DRIVERS",
+        len(active_drivers())
+    )
+
+
+
+with col4:
+
+    st.metric(
+        "⏱ AVG WAIT TIME",
+        "3 Minutes"
+    )
+
+
+
+
+st.divider()
+
+
+
+# ------------ DRIVER DETAILS ------------
+
+
+
+st.subheader(
+"👨‍✈️ DRIVER AVAILABILITY"
+)
+
+
+
+drivers = active_drivers()
+
+
+
+if drivers:
+
+
+    for driver in drivers:
+
+
+        st.markdown(
+        f"""
+
+<div class="card">
+
+
+### 🚘 {driver[1]}
+
+
+📞 Phone:
+
+{driver[2]}
+
+
+Status:
+
+🟢 Available
+
+
+</div>
+
+
+        """,
+        unsafe_allow_html=True
+        )
+
+
+        st.write("")
+
+
+
+else:
+
+
+    st.warning(
+        "No drivers available"
+    )
+
+
+
+
+
+st.divider()
+
+
+
+# ------------ VEHICLE ACTIVITY ------------
+
+
+
+st.subheader(
+"🚗 LIVE VEHICLE ACTIVITY"
+)
+
+
+
+bookings = get_all_bookings()
+
+
+
+if bookings:
+
+
+    for booking in bookings:
+
+
+
+        st.info(
+
+        f"""
+
+🎫 Ticket:
+
+{booking[1]}
+
+
+👤 Customer:
+
+{booking[2]}
+
+
+🚗 Car Model:
+
+{booking[4]}
+
+
+👨‍✈️ Driver:
+
+{booking[7]}
+
+
+📌 Status:
+
+{booking[8]}
+
+
+⏰ Updated:
+
+{booking[9]}
+
+"""
+
+        )
+
+
+
+else:
+
+
+    st.info(
+        "No vehicle activity yet"
+    )
