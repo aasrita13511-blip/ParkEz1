@@ -35,6 +35,13 @@ margin-bottom:40px;
 padding-top:2rem;
 }
 
+/* --- NEW SIDEBAR CAPITALIZATION STYLING --- */
+[data-testid="stSidebarNavItems"] span {
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+    font-weight: 600 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
